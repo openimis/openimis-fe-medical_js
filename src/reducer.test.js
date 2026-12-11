@@ -275,10 +275,7 @@ describe("medical reducer", () => {
       expect(state.mutation.id).toBe("internal-1");
     });
 
-    // Currently fails: deleteMedicalService and deleteMedicalItem dispatch a *_DELETE_RESP
-    // success type that no reducer case handles, so submittingMutation stays true and the
-    // searcher never journalizes the deletion.
-    it.fails.each([
+    it.each([
       ["MEDICAL_SERVICE_MUTATION_REQ", "MEDICAL_SERVICE_DELETE_RESP", "deleteService"],
       ["MEDICAL_ITEM_MUTATION_REQ", "MEDICAL_ITEM_DELETE_RESP", "deleteItem"],
     ])("stops submitting once %s is answered by %s", (reqType, type, service) => {

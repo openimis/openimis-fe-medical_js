@@ -1,7 +1,6 @@
 import React, { Component } from "react";
 import { bindActionCreators } from "redux";
 import { connect } from "react-redux";
-import { injectIntl } from "react-intl";
 import {
   withModulesManager,
   formatMessageWithValues,
@@ -11,6 +10,7 @@ import {
   formatDateFromISO,
   ActionMenu,
   GetIconComponent,
+  injectIntl,
 } from "@openimis/fe-core";
 const TabIcon = GetIconComponent("Tab")
 const DeleteIcon = GetIconComponent("Delete")
@@ -100,7 +100,10 @@ class MedicalServiceSearcher extends Component {
         service,
         formatMessage(this.props.intl, "medical.service", "deleteDialog.title"),
       );
-      this.fetch(this.state.params);
+      // No refetch here: with async mutations the response only means "queued",
+      // so re-reading now would bring the row straight back. The row stays
+      // locked on its clientMutationId and Searcher re-reads the page once the
+      // journal reports the mutation succeeded.
     });
   };
 

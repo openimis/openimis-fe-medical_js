@@ -131,14 +131,16 @@ describe("medical actions", () => {
     it.each([
       ["deleteMedicalService", "deleteService", "MEDICAL_SERVICE"],
       ["deleteMedicalItem", "deleteItem", "MEDICAL_ITEM"],
-    ])("%s deletes by uuid and tags the record with the mutation id", (creator, mutationName, prefix) => {
+    ])("%s deletes by uuid and puts the affected row in the mutation metadata", (creator, mutationName, prefix) => {
       const record = { uuid: "uuid-1" };
       const result = actions[creator](mm, record, "Delete");
 
       expect(result.type).toEqual([`${prefix}_MUTATION_REQ`, `${prefix}_DELETE_RESP`, `${prefix}_MUTATION_ERR`]);
       expect(query(result)).toContain(`${mutationName}( input: {`);
       expect(query(result)).toContain('uuids: ["uuid-1"]');
-      expect(record.clientMutationId).toBe(result.meta.clientMutationId);
+      expect(result.meta.uuids).toEqual(["uuid-1"]);
+      expect(query(result)).toContain(`clientMutationId: "${result.meta.clientMutationId}"`);
+      expect(record).toEqual({ uuid: "uuid-1" });
     });
 
     it.each([
