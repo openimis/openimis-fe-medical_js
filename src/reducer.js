@@ -67,10 +67,7 @@ function reducer(
         ...state,
         fetchingMedicalServices: false,
         fetchedMedicalServices: action.meta,
-        medicalServices: parseData(action.payload.data.medicalServices).map((medicalServices) => ({
-          ...medicalServices,
-          medicalServicesTypes: getMedicalServicesTypes(medicalServices),
-        })),
+        medicalServices: parseData(action.payload.data.medicalServices),
         errorMedicalServices: formatGraphQLError(action.payload),
       };
     case "MEDICAL_SERVICES_ERR":
